@@ -244,13 +244,13 @@ class Exports(commands.Cog):
 
     @commands.guild_only()
     @commands.has_permissions(manage_messages=True)
-    @commands.command(name="channeldump", usage="<channel_id> [channel_ids...] [--limit N] [--after DATE|ID] [--before DATE|ID] [--order newest|oldest] [--author ID] [--has attachments|images|videos|embeds|links] [--attachments]", ignore_extra=False)
+    @commands.command(name="channeldump", usage="cancel | <channel_id> [channel_ids...] [--limit N] [--after DATE|ID] [--before DATE|ID] [--order newest|oldest] [--author ID] [--has attachments|images|videos|embeds|links] [--attachments]", ignore_extra=False)
     async def channeldump(
         self,
         ctx: commands.Context,
         *, arguments: str = "",
     ) -> None:
-        """Dump text channels or individual forum posts by ID, with progress updates"""
+        """Export text channels or forum posts by ID, or cancel the active export"""
         mentions = discord.AllowedMentions.none()
         if not _channel_is_private(ctx.guild, ctx.channel):
             await ctx.send(
@@ -258,8 +258,12 @@ class Exports(commands.Cog):
                 allowed_mentions=mentions,
             )
             return
-        if not arguments.strip():
+        arguments = arguments.strip()
+        if not arguments:
             await ctx.send_help(ctx.command)
+            return
+        if arguments.casefold() == "cancel":
+            await self._cancel_channel_dump(ctx)
             return
         try:
             channel_ids, options = research_dump.parse_arguments(arguments)
@@ -394,15 +398,8 @@ class Exports(commands.Cog):
             if status_message is not None:
                 await self._channel_dump_update_status(ctx, status_message, progress, started, status)
 
-    @commands.guild_only()
-    @commands.has_permissions(manage_messages=True)
-    @commands.command(name="channeldumpcancel", ignore_extra=False)
-    async def channeldumpcancel(self, ctx: commands.Context) -> None:
-        """Cancel the active channel dump on this server"""
+    async def _cancel_channel_dump(self, ctx: commands.Context) -> None:
         mentions = discord.AllowedMentions.none()
-        if not _channel_is_private(ctx.guild, ctx.channel):
-            await ctx.send("Run this command in a private moderator channel", allowed_mentions=mentions)
-            return
         run = self._channel_dump_jobs.get(ctx.guild.id)
         if run is None:
             await ctx.send("No channel dump is running for this server", allowed_mentions=mentions)

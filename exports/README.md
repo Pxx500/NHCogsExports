@@ -1,10 +1,10 @@
 # Exports
 
-Exports provides moderator commands for CSV snapshots of server members and ZIP exports of Discord channel history. All three commands are server-only and require Manage Messages.
+Exports provides moderator commands for CSV snapshots of server members and ZIP exports of Discord channel history. Both commands are server-only and require Manage Messages.
 
 ## Installation
 
-Install on Red 3.5.23 or newer. Give the Red service account Git read access to this private repository, for example through a read-only SSH deploy key. Use a configured Git credential helper or SSH identity with the service account. Keep credentials out of Discord commands.
+Install on Red 3.5.23 or newer. Configure a read-only SSH deploy key for this private repository. Make the key and GitHub host verification available to the OS account running Red before adding the repository through Downloader.
 
 ```text
 [p]load downloader
@@ -21,7 +21,7 @@ Install on Red 3.5.23 or newer. Give the Red service account Git read access to 
 |---|---|
 | `[p]userdump` | Export a current member roster |
 | `[p]channeldump <channel_id> [channel_ids...] [--limit N] [--after DATE or ID] [--before DATE or ID] [--order newest or oldest] [--author ID] [--has attachments, images, videos, embeds or links] [--attachments]` | Export history from text channels or individual forum posts |
-| `[p]channeldumpcancel` | Cancel the server's active channel dump from a private moderator channel |
+| `[p]channeldump cancel` | Cancel the server's active channel dump from a private moderator channel |
 
 Enable **Message Content Intent** on the bot application and in the bot's intent settings for prefix commands and access to message content, embeds and attachments. Enable **Server Members Intent** for `[p]userdump`. A channel dump needs the **Guilds** intent for server and channel data.
 
@@ -76,10 +76,10 @@ ZIP sizes use the current server upload limit reported by Discord. A large expor
 [p]channeldump 123456789012345678 --limit 500
 [p]channeldump 123456789012345678 --after 2026-10-01 --before 2026-10-15 --order oldest
 [p]channeldump 123456789012345678 --author 345678901234567890 --has attachments --attachments
-[p]channeldumpcancel
+[p]channeldump cancel
 ```
 
-Use `[p]channeldumpcancel` to stop the active run. Any ZIPs already uploaded stay in Discord.
+Use `[p]channeldump cancel` to stop the active run. Any ZIPs already uploaded stay in Discord.
 
 ## Export data and retention
 

@@ -201,7 +201,7 @@ class AttachmentDumpTests(unittest.IsolatedAsyncioTestCase):
             source.messages[0].attachments = [item]
             task = asyncio.create_task(exports.Exports.channeldump.callback(cog, ctx, arguments="20 --attachments"))
             await asyncio.wait_for(entered.wait(), timeout=3)
-            await exports.Exports.channeldumpcancel.callback(cog, ctx)
+            await exports.Exports.channeldump.callback(cog, ctx, arguments="cancel")
             await asyncio.wait_for(task, timeout=3)
             self.assertTrue(session.closed)
             self.assertEqual(cog._channel_dump_jobs, {})

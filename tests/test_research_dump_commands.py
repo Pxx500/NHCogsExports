@@ -174,7 +174,7 @@ class ResearchDumpCommandTests(unittest.IsolatedAsyncioTestCase):
                     )
                 finally:
                     cancel_ctx, _, _ = context()
-                    await exports.Exports.channeldumpcancel.callback(cog, cancel_ctx)
+                    await exports.Exports.channeldump.callback(cog, cancel_ctx, arguments="cancel")
                     await asyncio.wait_for(task, 3)
             self.assertFalse(any("file" in call.kwargs for call in ctx.send.await_args_list))
             self.assertIn("cancelled", ctx.send.return_value.edit.await_args.kwargs["content"])
@@ -283,3 +283,10 @@ class ResearchDumpCommandTests(unittest.IsolatedAsyncioTestCase):
             await exports.Exports.channeldump.callback(cog, ctx, arguments="20 30")
             self.assertFalse(any("file" in call.kwargs for call in ctx.send.await_args_list))
             self.assertEqual(cog._channel_dump_jobs, {})
+
+    async def test_cancel_requires_private_destination(self):
+        cog = exports.Exports(SimpleNamespace())
+        ctx, source, _ = context(public=True)
+        await exports.Exports.channeldump(cog, ctx, arguments="cancel")
+        self.assertIn("private moderator channel", ctx.send.await_args.args[0])
+        self.assertFalse(source.history_calls)
