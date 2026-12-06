@@ -1,0 +1,22 @@
+{
+  "author": [
+    "Pxx500"
+  ],
+  "name": "Exports",
+  "short": "Private exports of Discord members and channel history.",
+  "description": "Moderator-only CSV member snapshots and ZIP archives of Discord channel history.",
+  "install_msg": "Load with `[p]load exports`. Run export commands in a private moderator channel.",
+  "tags": [
+    "moderation",
+    "utilities",
+    "export"
+  ],
+  "requirements": [],
+  "min_bot_version": "3.5.23",
+  "min_python_version": [
+    3,
+    10,
+    0
+  ],
+  "end_user_data_statement": "Exports reads live Discord member IDs, usernames, display names, nicknames, and account and membership dates to make a CSV in memory. Channel exports can include message IDs, authors, text, timestamps, embeds, replies, forwarded snapshots, role and channel labels, attachment metadata and, on request, attachment files. Channel export files are temporary and are cleaned up when the export ends or the cog unloads. An abrupt shutdown may leave temporary files on disk. Delivered files remain in the private Discord destination until deleted there. The cog keeps no user database."
+}
